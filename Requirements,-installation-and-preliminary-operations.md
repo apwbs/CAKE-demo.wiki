@@ -43,28 +43,31 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out
 ```
 
 and fill in the required data like before. For example:
-`Country Name (2 letter code) [AU]:IT
+```
+Country Name (2 letter code) [AU]:IT
 State or Province Name (full name) [Some-State]:IT
 Locality Name (eg, city) []:Rome
 Organization Name (eg, company) [Internet Widgits Pty Ltd]:Sapienza
 Organizational Unit Name (eg, section) []:Sapienza
 Common Name (e.g. server FQDN or YOUR name) []:Sapienza
-Email Address []:sapienza@sapienza.it`
+Email Address []:sapienza@sapienza.it
+```
 
 ### Contracts deployment
-Download Ganache `https://archive.trufflesuite.com/ganache/`. Open a simple terminal and run `chmod a+x GANACHE_NAME` and then
-`./GANACHE_NAME`. For example: `./ganache-2.7.1-linux-x86_64.AppImage`. Create a workspace and copy the RPC SERVER, for example `127.0.0.1` at line 100 of the truffle-config.js file.
+[Download Ganache](https://archive.trufflesuite.com/ganache/). Open a simple terminal and run `chmod a+x GANACHE_NAME` and then
+`./GANACHE_NAME`. For example: `./ganache-2.7.1-linux-x86_64.AppImage`. Create a workspace and copy the RPC SERVER, for example `127.0.0.1`, at line 100 of the truffle-config.js file.
+
 Then, the smart contracts have to be deployed on the blockchain. Navigate to the `blockchain` folder.
 Then run `truffle migrate --network development` and wait for the deployment of the contract on chain.
 
 ### Set environment
-After deploying the contract create a file named `.env` in the `architecture` folder.
+After deploying the contract, create a file named `.env` in the `architecture` folder.
 Open the file with an editor and compile it saving the blockchain address of the smart contract deployed in the previous step like in the example:   
 ```python
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
 
-After that compile the following entries with the address and private keys of the Ganache workspace.
+After that compile the following entries with the addresses and private keys of the Ganache workspace.
 
 ```python
 PRIVATEKEY_MANUFACTURER=""
@@ -81,6 +84,6 @@ SDM_ADDRESS=""
 SDM_PRIVATEKEY=""
 ```
 
-The databases need to be created. Run `sh create_db.sh`. 
+Run `sh create_db.sh` to create the necessary databases.
 
 Open a new terminal with `docker exec -it cake_ethereum_container bash` and run `ipfs daemon`.
