@@ -27,7 +27,7 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out
 ```
 
 Fill in the requested data on the terminal. For example:
-```
+```{: .optional-language-as-class .no-copy}
 Country Name (2 letter code) [AU]:IT
 State or Province Name (full name) [Some-State]:IT
 Locality Name (eg, city) []:Rome
