@@ -9,7 +9,7 @@ All these steps are for Linux (Ubuntu) operating system. If you use another OS a
 The easiest and fastest way to run the system starts with the installation of Docker. Run `curl -fsSL https://get.docker.com -o get-docker.sh` and then `sudo sh get-docker.sh`. Then, 
 run `sudo chmod 666 /var/run/docker.sock`.
 Then, download the corresponding Docker Image for the Ethereum implementation stored 
-at [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`. Finally, run `git clone https://github.com/apwbs/CAKE-Ethereum/` to clone this repository locally.
+at [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`.
 
 Clone this repo on your computer with `git clone https://github.com/apwbs/CAKE-demo.git`. 
 After that, start one or more containers from the image previously downloaded. To do this, run `docker images` and copy the 'image id' of the cake_ethereum image created at the previous step. Then, 
@@ -27,13 +27,14 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out
 ```
 
 Fill in the requested data on the terminal. For example:
-`Country Name (2 letter code) [AU]:IT
+```Country Name (2 letter code) [AU]:IT
 State or Province Name (full name) [Some-State]:IT
 Locality Name (eg, city) []:Rome
 Organization Name (eg, company) [Internet Widgits Pty Ltd]:Sapienza
 Organizational Unit Name (eg, section) []:Sapienza
 Common Name (e.g. server FQDN or YOUR name) []:Sapienza
-Email Address []:sapienza@sapienza.it`
+Email Address []:sapienza@sapienza.it
+```
 
 Then, run the following command 
 ```python
