@@ -6,8 +6,10 @@
 Running the `sh initialize.sh` command you can initialize CAKE. This command resets the databases and reads the actors' keys and SKM's keys, and stores the defined attributes on the blockchain. 
 
 ### Message ciphering
-Firstly, open the .env file and add these two lines `.env: HEADER=64
-SDM_PORT=5050`.
+Firstly, open the .env file and add these two lines in the .env file.
+```HEADER=64
+SDM_PORT=5050
+```
 
 Run the SDM server with `python3 sdm_server.py`. From the terminal you will be able to read what is the address used by the server. Copy and paste it into the .env file, assigning it to the 'SERVER' constant. For example:
 ```
@@ -16,7 +18,7 @@ SERVER = "100.112.179.123"
 Open a new terminal with `docker exec -it cake_ethereum_container bash` and move in `cd CAKE-demo/architecture`. In the .env file assign the value of your Organization Name decided when you create the certificates 
 in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The message to be encrypted must be saved in the path 'CAKE-Ethereum/architecture/file/data.json'. The following example is an instance of a message to be encrypted.
+The message to be encrypted must be saved in the path 'file/data.json'. The following example is an instance of a message to be encrypted.
 
 ```json
 {
@@ -30,19 +32,20 @@ The message to be encrypted must be saved in the path 'CAKE-Ethereum/architectur
 }
 ```
 
-Then run `sh data_owner.sh` to make an handshake and a ciphering request. 
-In the `python3 sdm_server.py terminal` you can see the slices id values, along with the message id. the ipfs hash and the transaction hash. For example:
+Then run `sh data_owner.sh` to make a handshake and a ciphering request. 
+In the `python3 sdm_server.py` terminal you can see the slices id values, along with the message id. the ipfs hash and the transaction hash. For example:
 ```
 [STARTING] server is starting...
-[LISTENING] Server is listening on 172.17.0.2
-[NEW CONNECTION] ('172.17.0.2', 58680) connected.
+[LISTENING] Server is listening on 100.112.179.123
+[NEW CONNECTION] ('100.112.179.123', 52270) connected.
 [ACTIVE CONNECTIONS] 1
 Handshake successful
-slice id: 11405747102899531556
-slice id: 3622467048620169296
-slice id: 8386550832079592906
-message id: 6389222717092303342
-ipfs hash: QmXoat6pFTVWqahzXvCQTgQ37y7GjUjCBikqFe2cYGUyCi
+slice id: 473329066141510081
+slice id: 7157805579434881865
+slice id: 12120001746065035142
+message id: 18360168247307130033
+ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
+tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ```
 ### Access to data
 To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id.
