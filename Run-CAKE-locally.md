@@ -49,6 +49,6 @@ ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
 tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ```
 ### Access to data
-To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id.
+To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id'.
 Open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/architecture`, add `SKM_PORT=5051` in the .env file, finally run `sh client.sh`. 
 If the policy allows it, you will read the data you requested on the terminal.
