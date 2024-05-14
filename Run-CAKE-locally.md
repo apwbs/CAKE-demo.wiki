@@ -19,7 +19,7 @@ SERVER = "100.112.179.123"
 Open a new terminal with `docker exec -it cake_ethereum_container bash` and move in `cd CAKE-demo/architecture`. In the .env file assign the value of your Organization Name decided when you create the certificates 
 in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The message to be encrypted must be saved in the path 'file/data.json'. The following example is an instance of a message to be encrypted.
+The message to be encrypted must be saved in the file 'file/data.json'. The following example is an instance of a message to be encrypted.
 
 ```json
 {
@@ -30,6 +30,14 @@ The message to be encrypted must be saved in the path 'file/data.json'. The foll
     "Abbrev": "ISO 8879:1986",
     "Specs": "928162",
     "Dates": "NOW"
+}
+```
+
+The entries and policies must be saved in the file 'file/entries.json'. The following is an example of how entries and policies must be written.
+```json
+{
+    "entries": "['ID', 'SortAs', 'GlossTerm'], ['Acronym', 'Abbrev'], ['Specs', 'Dates']",
+    "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
 }
 ```
 
