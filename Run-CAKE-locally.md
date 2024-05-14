@@ -7,7 +7,8 @@ Running the `sh initialize.sh` command you can initialize CAKE. This command res
 
 ### Message ciphering
 Firstly, open the .env file and add these two lines in the .env file.
-```HEADER=64
+```
+HEADER=64
 SDM_PORT=5050
 ```
 
