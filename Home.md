@@ -7,12 +7,3 @@ This GitHub Wiki contains the following pages:
 * [**Home**](https://github.com/apwbs/CAKE-demo/wiki): This page.
 * [**Requirements, installation and preliminary operations**](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
 * [**Run CAKE locally**](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally): A step-by-step guide to run CAKE locally.
-* [**Run CAKE API**](https://github.com/apwbs/CAKE-Ethereum/wiki/Run-CAKE-API): A step-by-step guide to run CAKE API locally.
-* [**Interact using API**](https://github.com/apwbs/CAKE-Ethereum/wiki/Interact-using-CAKE-API): A step-by-step guide to interact with CAKE API.
-   * [**Create a new process**](https://github.com/apwbs/CAKE-Ethereum/wiki/Create-a-new-process): How to create a new process using CAKE-API
-   * [**Cipher message**](https://github.com/apwbs/CAKE-Ethereum/wiki/Cipher-message): How to cipher a message using CAKE-API
-   * [**Decrypt messages**](https://github.com/apwbs/CAKE-Ethereum/wiki/Decrypt-message): How to decrypt a message using CAKE-API
-* [**API Documentation**](https://github.com/apwbs/CAKE-Ethereum/wiki/API-Documentation): An overview of the API methods available in CAKE-API
-   * [**API Certification Methods**](https://github.com/apwbs/CAKE-Ethereum/wiki/API-Certification-Methods): Documentation of the API methods to read the keys and attribute certification to the actors involved in the process
-   * [**API DataOwner Methods**](https://github.com/apwbs/CAKE-Ethereum/wiki/API-DataOwner-Methods): Documentation of the API methods to cipher a new message
-   * [**API Client Methods**](https://github.com/apwbs/CAKE-Ethereum/wiki/API-Client-Methods): Documentation of the API methods to decrypt a message
