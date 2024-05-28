@@ -38,7 +38,7 @@ in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sa
 
 The documents/files to be encrypted must be saved into a folder. In this example the 'files/input_files' folder.
 
-The policies must be saved into a .json file. In this example the file 'file/policies.json'. The following is an example of how the policies must be written.
+In this example, the policies are saved in the 'file/policies.json' file. You can write your own policies, but they must be in a .json format. The following is an example of how the policies must be written.
 ```json
 {
     "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
