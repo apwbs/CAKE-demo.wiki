@@ -3,8 +3,9 @@
 - [Access to data](#access-to-data)
 
 ### Initialize CAKE application
-If you want a simple and fast initialization using the example already present in the repo (the `roles.json` file), you can run the `sh initialize.sh` command to initialize CAKE. 
-This command resets the databases and reads the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
+If you want a simple and fast initialization using the example already present in the repo (the `roles.json` file), you can run the 
+`sh certification_simple.sh --input PATH_TO_roles.json_FILE` command to initialize CAKE. If you want to reset the databases run `sh resetDB.sh`.
+These commands reset the databases, read the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the step before), 
 modify the `roles.json` file in the `architecture/files` folder. Put the attributes you want to give to the readers like in the following example:
