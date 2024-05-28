@@ -7,7 +7,7 @@ If you want a simple and fast initialization using the example already present i
 This command resets the databases and reads the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the step before), 
-create a `roles.json` file in the `architecture/files` folder. Put the attributes you want to give to the readers like in the following example:
+modify the `roles.json` file in the `architecture/files` folder. Put the attributes you want to give to the readers like in the following example:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER",
@@ -17,7 +17,7 @@ create a `roles.json` file in the `architecture/files` folder. Put the attribute
 ```
 
 Then, run the following commands:
-1. `sh certification_readers.sh --reader MANUFACTURER`. Where MANUFACTURER is the name you chose.
+1. `sh certification_readers.sh --reader MANUFACTURER`. Where MANUFACTURER is the name you chose. Run this command for all the Readers. In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2.
 2. `sh certification_skm.sh` to certify the SKM.
 3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain.
 
