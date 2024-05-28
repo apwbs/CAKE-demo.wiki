@@ -64,4 +64,5 @@ To send a request via SSL, open a new terminal with `docker exec -it cake_ethere
 add `SKM_PORT=5051` in the .env file, finally run `python3 skm_server.py `. 
 In the previous terminal (or in a new one) 
 run `sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER`. 
+With this command, first a handshake is performed. Then, a key is produced and finally there is the decryption phase.
 If the policy allows it, you will see the file/document in the output folder you specified.
