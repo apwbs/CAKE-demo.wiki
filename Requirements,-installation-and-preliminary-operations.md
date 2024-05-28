@@ -54,8 +54,8 @@ Email Address []:sapienza@sapienza.it
 ```
 
 ### Contracts deployment
-[Download Ganache](https://archive.trufflesuite.com/ganache/). Open a simple terminal and run `chmod a+x GANACHE_NAME` and then
-`./GANACHE_NAME`. For example: `./ganache-2.7.1-linux-x86_64.AppImage`. Create a workspace and copy the RPC SERVER, for example `127.0.0.1`, at line 100 of the truffle-config.js file.
+[Download Ganache](https://archive.trufflesuite.com/ganache/). Open a simple terminal and run `chmod a+x GANACHE_NAME_FILE` and then
+`./GANACHE_NAME_FILE`. For example: `./ganache-2.7.1-linux-x86_64.AppImage`. Create a workspace and copy the RPC SERVER, for example `127.0.0.1`, at line 100 of the truffle-config.js file.
 
 Then, the smart contracts have to be deployed on the blockchain. Navigate to the `blockchain` folder.
 Then run `truffle migrate --network development` and wait for the deployment of the contract on chain.
@@ -68,6 +68,8 @@ SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
 
 After that compile the following entries with the addresses and private keys of the Ganache workspace.
+Pay attention to the formatting. The constants associated of the actors must be in the form 'NAME_PRIVATEKEY' and 'NAME_ADDRESS'.
+If you want a simple and fast initialization, fill in the provided entries. If you want to customize the system, give the names you want to the constants, but remember them for the following step.
 
 ```python
 PRIVATEKEY_MANUFACTURER=""
