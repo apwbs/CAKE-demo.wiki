@@ -1,5 +1,5 @@
 - [Initialize CAKE application](#initialize-cake-application)
-- [Message ciphering](#message-ciphering)
+- [Document ciphering](#document-ciphering)
 - [Access to data](#access-to-data)
 
 ### Initialize CAKE application
@@ -21,7 +21,7 @@ Then, run the following commands:
 2. `sh certification_skm.sh` to certify the SKM.
 3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain.
 
-### Message ciphering
+### Document ciphering
 Firstly, open the .env file and add these two lines in the .env file.
 ```
 HEADER=64
@@ -35,30 +35,17 @@ SERVER = "100.112.179.123"
 Open a new terminal with `docker exec -it cake_ethereum_container bash` and move in `cd CAKE-demo/architecture`. In the .env file assign the value of your Organization Name decided when you create the certificates 
 in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The message to be encrypted must be saved in the file 'file/data.json'. The following example is an instance of a message to be encrypted.
+The documents/files to be encrypted must be saved into a folder. In this example the 'files/input_files' folder.
 
+The policies must be saved into a .json file. In this example the file 'file/policies.json'. The following is an example of how the policies must be written.
 ```json
 {
-    "ID": "SGML",
-    "SortAs": "LMGS",
-    "GlossTerm": "Standard Generalized Markup Language",
-    "Acronym": "GSML",
-    "Abbrev": "ISO 8879:1986",
-    "Specs": "928162",
-    "Dates": "NOW"
-}
-```
-
-The entries and policies must be saved in the file 'file/entries.json'. The following is an example of how entries and policies must be written.
-```json
-{
-    "entries": "['ID', 'SortAs', 'GlossTerm'], ['Acronym', 'Abbrev'], ['Specs', 'Dates']",
     "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
 }
 ```
 
-Then run `sh data_owner.sh` to make a handshake and a ciphering request. 
-In the `python3 sdm_server.py` terminal you can see the slices id values, along with the message id. the ipfs hash and the transaction hash. For example:
+Then, run `sh data_owner_files.sh --input PATH_TO_INPUTFILES_FOLDER --policies PATH_TO_policies.json_FILE` to make a handshake and a ciphering request. 
+In the `python3 sdm_server.py` terminal you can see the slices id values, along with the message id, the ipfs hash and the transaction hash. For example:
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 100.112.179.123
@@ -73,6 +60,8 @@ ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
 tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ```
 ### Access to data
-To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id'.
-Open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/architecture`, add `SKM_PORT=5051` in the .env file, finally run `python3 skm_server.py `. 
-In the previous terminal run `sh client.sh`. If the policy allows it, you will read the data you requested on the terminal.
+To send a request via SSL, open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/architecture`, 
+add `SKM_PORT=5051` in the .env file, finally run `python3 skm_server.py `. 
+In the previous terminal (or in a new one) 
+run `sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER`. 
+If the policy allows it, you will see the file/document in the output folder you specified.
