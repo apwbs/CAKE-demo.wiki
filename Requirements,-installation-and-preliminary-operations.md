@@ -21,7 +21,7 @@ Every command in one instance will be applied also in the other instances. Using
 
 ### Generate SSL Certificates
 This step consists in generating the SSL certificates necessary for the communication between the different components of the system. 
-In the `architecture` folder, create a new directory named `Keys` , go inside that folder, run `sudo chmod 777 .` and  then run the following command:
+In the `Keys` folder run the following command:
 ```python
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
@@ -61,7 +61,7 @@ Then, the smart contracts have to be deployed on the blockchain. Navigate to the
 Then run `truffle migrate --network development` and wait for the deployment of the contract on chain.
 
 ### Set environment
-After deploying the contract, create a file named `.env` in the `architecture` folder.
+After deploying the contract, create a file named `.env` in the `src` folder.
 Open the file with an editor and compile it saving the blockchain address of the smart contract deployed in the previous step like in the example:   
 ```python
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
@@ -86,6 +86,6 @@ SDM_ADDRESS=""
 SDM_PRIVATEKEY=""
 ```
 
-Run `sh create_db.sh` to create the necessary databases.
+Navigate in the `sh_files` folder and run `sh create_db.sh` to create the necessary databases.
 
 Open a new terminal with `docker exec -it cake_ethereum_container bash` and run `ipfs daemon`.

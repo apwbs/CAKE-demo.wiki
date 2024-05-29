@@ -8,7 +8,7 @@ If you want a simple and fast initialization using the example already present i
 These commands reset the databases, read the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the step before), 
-modify the `roles.json` file in the `architecture/files` folder. Put the attributes you want to give to the readers like in the following example:
+modify the `roles.json` file in the `json_  files` folder. Put the attributes you want to give to the readers like in the following example:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER",
@@ -17,13 +17,13 @@ modify the `roles.json` file in the `architecture/files` folder. Put the attribu
 }
 ```
 
-Then, run the following commands:
+Then, run the following commands from the `sh_files` folder:
 1. `sh certification_readers.sh --reader MANUFACTURER`. Where MANUFACTURER is the name you chose. Run this command for all the Readers. In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2.
 2. `sh certification_skm.sh` to certify the SKM.
-3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain.
+3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain. For example `sh certification.sh --input ../json_files/roles.json`.
 
 ### Document ciphering
-Firstly, open the .env file and add these two lines in the .env file.
+Firstly, open the .env file in the src folder and add these two lines:
 ```
 HEADER=64
 SDM_PORT=5050
@@ -33,12 +33,12 @@ Run the SDM server with `python3 sdm_server.py`. From the terminal you will be a
 ```
 SERVER = "100.112.179.123"
 ```
-Open a new terminal with `docker exec -it cake_ethereum_container bash` and move in `cd CAKE-demo/architecture`. In the .env file assign the value of your Organization Name decided when you create the certificates 
+Open a new terminal with `docker exec -it cake_ethereum_container bash` and move in the src folder. In the .env file assign the value of your Organization Name decided when you create the certificates 
 in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The documents/files to be encrypted must be saved into a folder. In this example the 'files/input_files' folder.
+The documents/files to be encrypted must be saved into a folder. In this example the `input_files` folder.
 
-In this example, the policies are saved in the 'file/policies.json' file. You can write your own policies, but they must be in a .json format. The following is an example of how the policies must be written.
+In this example, the policies are saved in the `json_files/policies.json` file. You can write your own policies, but they must be in a .json format. The following is an example of how the policies must be written.
 ```json
 {
     "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
