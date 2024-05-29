@@ -2,7 +2,26 @@
 - [Document ciphering](#document-ciphering)
 - [Access to data](#access-to-data)
 
-### Initialize CAKE application
+## Initialize CAKE application
+Every time you wish to play with CAKE, a terminal with the container instance up and running is necessary.
+If the [previously](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) created container is still up and running on your computer, you can skip the following command.
+Otheriwse, run:
+```
+docker start cake_ethereum_container && docker attach cake_ethereum_container
+```
+
+In any case, we have something new to do: Start IPFS as follows from within the aforementioned container instance:
+```
+ipfs daemon
+```
+Let this service instance run on its own. We are not going to meddle with it for a while.
+
+Then, open a _new_ terminal and type
+```
+docker exec -it cake_ethereum_container bash
+```
+
+
 If you want a simple and fast initialization using the example already present in the repo (the `roles.json` file), you can run the 
 `sh certification_simple.sh --input PATH_TO_roles.json_FILE` command to initialize CAKE. If you want to reset the databases run `sh resetDB.sh`.
 These commands reset the databases, read the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
@@ -22,7 +41,7 @@ Then, run the following commands from the `sh_files` folder:
 2. `sh certification_skm.sh` to certify the SKM.
 3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain. For example `sh certification.sh --input ../json_files/roles.json`.
 
-### Document ciphering
+## Document ciphering
 Firstly, open the .env file in the src folder and add these two lines:
 ```
 HEADER=64
