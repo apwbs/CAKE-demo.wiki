@@ -70,11 +70,11 @@ HEADER=64
 SDM_PORT=5050
 ```
 
-Run the SDM server with 
+Run the SDM server in the `CAKE-demo/src` folder with 
 ```
 python3 sdm_server.py
 ``` 
-in the `CAKE-demo/src` folder. From the terminal you will be able to read what is the IP address used by the server. 
+In the terminal you should be able to read the IP address of the server. 
 Copy and paste it into the .env file in the `CAKE-demo/src`, assigning it to the 'SERVER' constant. For example:
 ```
 SERVER = "100.112.179.123"
