@@ -8,7 +8,7 @@ If you want a simple and fast initialization using the example already present i
 These commands reset the databases, read the actors' keys and SKM's keys, and stores the defined attributes on the blockchain.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the step before), 
-modify the `roles.json` file in the `json_  files` folder. Put the attributes you want to give to the readers like in the following example:
+modify the `roles.json` file in the `json_files` folder. Put the attributes you want to give to the readers like in the following example:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER",
