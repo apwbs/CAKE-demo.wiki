@@ -22,14 +22,13 @@ docker exec -it cake_ethereum_container bash
 ```
 
 
-[
-DA TOGLIERE. SALTA!
+[DA TOGLIERE. SALTA!
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 ```
 sh certification_simple.sh --input PATH_TO_roles.json_FILE
 ```
-This command reads the actors' keys and SKM's keys and stores the defined attributes on the blockchain.
-\FINO A QUI!]
+This command reads the actors' keys and SKM's keys and stores the defined attributes on the blockchain. \
+FINO A QUI!]
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder:
