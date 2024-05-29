@@ -46,7 +46,8 @@ to certify the SKM. \
 ```
 sh certification.sh --input PATH_TO_roles.json_FILE
 ``` 
-to store all the necessary metadata on the blockchain. For example `sh certification.sh --input ../json_files/roles.json`.
+to store all the necessary metadata on the blockchain. For example \
+`sh certification.sh --input ../json_files/roles.json`.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
 modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the readers like in the following example:
