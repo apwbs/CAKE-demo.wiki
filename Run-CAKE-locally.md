@@ -36,7 +36,7 @@ the following commands from the `CAKE-demo/sh_files` folder: \
 ```
 sh certification_readers.sh --reader MANUFACTURER
 ```
-Where MANUFACTURER is one of the <ACTOR> you chose. Run this command for all the <ACTOR> (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2. \
+Where MANUFACTURER is one of the `<ACTOR>` you chose. Run this command for all the `<ACTOR>` (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2. \
 2. 
 ```
 sh certification_skm.sh
@@ -49,8 +49,8 @@ sh certification.sh --input PATH_TO_roles.json_FILE
 to store all the necessary metadata on the blockchain. For example \
 `sh certification.sh --input ../json_files/roles.json`.
 
-If you want to customize the Readers and put your own names (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
-modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the readers like in the following example:
+If you want to customize the Readers and put your own `<ACTOR>` (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
+modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the Readers like in the following example:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER",
@@ -119,7 +119,7 @@ ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
 tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ```
 ### Access to data
-If you want to see the encrypted document stored on IPFS run 
+If you want to see the encrypted document stored on IPFS run, in a terminal that has an open container,
 ```
 ipfs cat IPFS_HASH
 ```
@@ -129,12 +129,12 @@ To access the data, open a new terminal with
 ```
 docker exec -it cake_ethereum_container bash
 ```
-, move in `cd CAKE-demo/src`, 
+move in `cd CAKE-demo/src`, 
 add `SKM_PORT=5051` in the .env file in the `CAKE-demo/src/ folder`, and run 
 ```
 python3 skm_server.py 
 ```
-In the previous terminal with an open container (or in a new one) 
+In the previous terminal with an opened container (or in a new one started with `docker exec -it cake_ethereum_container bash` and then `cd CAKE-demo/sh_files`) 
 run 
 ```
 sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER
