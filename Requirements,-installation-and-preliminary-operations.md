@@ -3,25 +3,45 @@
 - [Contracts deployment](#contracts-deployment)
 - [Set environment](#set-environment)
 
-### Docker container
-All these steps are for Linux (Ubuntu) operating system. If you use another OS and have some issues, please do not hesitate to contact `edoardo.marangone@uniroma1.it` for help. 
+All the following steps have been tested with a machine equipped with a Linux (Ubuntu) operating system distribution. If you use another OS and face some issues, please do not hesitate to contact [edoardo.marangone@uniroma1.it](mailto:edoardo.marangone@uniroma1.it) for help. 
 
-The easiest and fastest way to run the system starts with the installation of Docker. Run `curl -fsSL https://get.docker.com -o get-docker.sh` and then `sudo sh get-docker.sh`. Then, 
+## Start the Docker container
+
+It all begins with the installation of Docker. Run
+```
+curl -fsSL https://get.docker.com -o get-docker.sh
+```
+and then
+```
+sudo sh get-docker.sh
+```
+
+(alternatively, you can use the APT sources as described on the [Docker website](https://docs.docker.com/engine/install/)). Then, 
 run `sudo chmod 666 /var/run/docker.sock`.
-Then, download the corresponding Docker Image for the Ethereum implementation stored 
-at [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`.
+Download the Docker Image for the Ethereum implementation of CAKE stored 
+at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`.
 
-Clone this repo on your computer with `git clone https://github.com/apwbs/CAKE-demo.git`. 
-After that, start one or more containers from the image previously downloaded. To do this, run `docker images` and copy the 'image id' of the cake_ethereum image created at the previous step. Then, 
-run `docker run -it --name cake_ethereum_container --network host -v PATH_TO_REPO_FOLDER/CAKE-demo/:/CAKE-demo image_id` 
-to create a container starting from that image. To run the first instance of a container, once created, run `docker start cake_ethereum_container`, then run 
-`docker attach cake_ethereum_container`. To run other independent instances of the same container run `docker exec -it cake_ethereum_container bash`. 
-Running other instances (from the second on) of the same container with `docker start` and `docker attach` will not make them independent. 
-Every command in one instance will be applied also in the other instances. Using `docker exec` you can open as many independent containers as you like.
+Clone this repo on your computer with `git clone https://github.com/apwbs/CAKE-demo.git`. In the following, we will refer to the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `CAKE-demo` inside `$PATH_TO_REPO_FOLDER`.
+After that, start one or more containers from the image previously downloaded. To do this, run `docker images` and copy the 'image id' of the cake_ethereum image created at the previous step (e.g., `af66717e89cd`; we will refer to it as `$IMAGE_ID`). Then, 
+run `docker run -it --name cake_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/CAKE-demo/:/CAKE-demo $IMAGE_ID` 
+to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
-### Generate SSL Certificates
-This step consists in generating the SSL certificates necessary for the communication between the different components of the system. 
-In the `Keys` folder run the following command:
+Move to `CAKE-demo` from within your container instance, as from now on that is the environment from which we operate:
+```
+cd CAKE-demo
+```
+
+To run the same first instance of a previously created container again, run `docker start cake_ethereum_container`, then run 
+`docker attach cake_ethereum_container`. To run _other_ independent instances of the same container, run `docker exec -it cake_ethereum_container bash`. 
+Running other instances (from the second on) of the same container with `docker start` and `docker attach` would not make them independent, with the undesirable effect that every command in one instance would also be applied in the other instances. Using `docker exec`, instead, you can open as many independent containers as you like.
+
+## Generate the SSL Certificates
+The purpose of this step is to generate the SSL certificates necessary for the communication between the different components of the system. 
+From within the container (remember: inside the `CAKE-demo` sub-directory) create a new directory named `Keys` and move there:
+```
+mkdir Keys && cd Keys
+```
+ and run the following command to generate the keys for the server:
 ```python
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
@@ -37,7 +57,7 @@ Common Name (e.g. server FQDN or YOUR name) []:Sapienza
 Email Address []:sapienza@sapienza.it
 ```
 
-Then, run the following command 
+Then, run the following command to generate the keys for the client
 ```python
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
 ```
@@ -53,39 +73,79 @@ Common Name (e.g. server FQDN or YOUR name) []:Sapienza
 Email Address []:sapienza@sapienza.it
 ```
 
-### Contracts deployment
-[Download Ganache](https://archive.trufflesuite.com/ganache/). Open a simple terminal and run `chmod a+x GANACHE_NAME_FILE` and then
-`./GANACHE_NAME_FILE`. For example: `./ganache-2.7.1-linux-x86_64.AppImage`. Create a workspace and copy the RPC SERVER, for example `127.0.0.1`, at line 100 of the truffle-config.js file.
+## Deploy the smart contract
+[Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!), run `cd $GANACHE_DIR && chmod a+x $GANACHE_FILE` and then
+`./$GANACHE_FILE`. A new Ganache instance should be running now. Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 100).
 
-Then, the smart contracts have to be deployed on the blockchain. Navigate to the `blockchain` folder.
-Then run `truffle migrate --network development` and wait for the deployment of the contract on chain.
+At this stage, the smart contracts can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `CAKE-demo/blockchain` folder, run 
+```
+truffle migrate --network development
+```
+and wait for the deployment of the contract on-chain.
 
-### Set environment
-After deploying the contract, create a file named `.env` in the `src` folder.
-Open the file with an editor and compile it saving the blockchain address of the smart contract deployed in the previous step like in the example:   
+Copy the contract address you can read among the output lines (e.g., `0x00000000219ab540356cBB839Cbe05303d7705Fa`).
+
+## Set the environment
+After deploying the contract, create a file named `.env` in the `CAKE-demo/src` folder.
+To do so, move to the `CAKE-demo/src` directory, then create and open a new file with a text editor as follows:
+```
+nano .env
+```
+(the container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
+Associate the blockchain address of the smart contract deployed in the previous step with the `SMART_CONTRACT_CAKE_ETH` key in the file, e.g.:   
 ```python
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
-
-After that compile the following entries with the addresses and private keys of the Ganache workspace.
-Pay attention to the formatting. The constants associated of the actors must be in the form 'NAME_PRIVATEKEY' and 'NAME_ADDRESS'.
-If you want a simple and fast initialization, fill in the provided entries. If you want to customize the system, give the names you want to the constants, but remember them for the following step.
+After that line, use the text editor again to associate private keys and addresses with two core components of CAKE, namely the SDM and the SKM (please find more information about their functionalities on the [CAKE paper](https://doi.org/10.48550/arXiv.2207.08484)). 
+You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
 ```python
-PRIVATEKEY_MANUFACTURER=""
-ADDRESS_MANUFACTURER=""
-PRIVATEKEY_SUPPLIER1=""
-ADDRESS_SUPPLIER1=""
-PRIVATEKEY_SUPPLIER2=""
-ADDRESS_SUPPLIER2=""
-PRIVATEKEY_CERTIFIER=""
-ADDRESS_CERTIFIER=""
-SKM_ADDRESS=""
-SKM_PRIVATEKEY=""
-SDM_ADDRESS=""
-SDM_PRIVATEKEY=""
+SKM_ADDRESS="<address1>"
+SKM_PRIVATEKEY="<key1>"
+SDM_ADDRESS="<address2>"
+SDM_PRIVATEKEY="<key2>"
+```
+For example:
+```python
+SKM_ADDRESS="0xB963A1af104E68c7dB1F89375f5c7649dfAdb79b"
+SKM_PRIVATEKEY="0xe8b5994cb778e6b97dff05385186aeb1ba3b28f0b02753ddf719db0164e3e230"
+SDM_ADDRESS="0x25ED0B569ea5295462Ed63440eaA887aF5073C58"
+SDM_PRIVATEKEY="0x487d4b6457d2dfdda492b03a5ecf23bacb14f781872a32dc4a1caf2279096853"
 ```
 
-Navigate in the `sh_files` folder and run `sh create_db.sh` to create the necessary databases.
+In the same file, we should associate private keys and addresses with every actor that will be involved in this demo, too. 
+```python
+ADDRESS_MANUFACTURER="<address3>"
+PRIVATEKEY_MANUFACTURER="<key3>"
+ADDRESS_SUPPLIER1="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
+PRIVATEKEY_SUPPLIER1="<key4>"
+ADDRESS_SUPPLIER2="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
+PRIVATEKEY_SUPPLIER2="<key5>"
+ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
+PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
+```
+For example:
+```python
+ADDRESS_MANUFACTURER="0xB287c064C30B201373AC8dCCB48fEA9B8434f10e"
+PRIVATEKEY_MANUFACTURER="0xc283927c96852cae3011bcc9d1295aa6848e2653574bd6e829fbc3f7b5034154"
+ADDRESS_SUPPLIER1="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
+PRIVATEKEY_SUPPLIER1="0xa4612f54f9bb4e343bcc6b140363f3a81fd65bd94408e28e60a7d09a457912ee"
+ADDRESS_SUPPLIER2="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
+PRIVATEKEY_SUPPLIER2="0x99ef79401c88d2c10fa1003f91015c5bfdc3d1e6a22eea309af3b8cc48bb321d"
+ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
+PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
+```
+**NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+The constants associated with the actors are all in the form `PRIVATEKEY_<ACTOR>` and `ADDRESS_<ACTOR>`.
+If you wish to customize the system, define the actors you wish, and provide for each role a configuration key/value pair as above. Make sure to remember them for the following step.
 
-Open a new terminal with `docker exec -it cake_ethereum_container bash` and run `ipfs daemon`.
+To conclude, move to the `CAKE-demo/sh_files` within your container and run
+```
+./create_db.sh
+``` 
+to create the auxiliary relational tables we use in this prototypical implementation of our system to store temporary data (yellow pages, seeds, RSA private keys, etc.).
+
+## All set!
+Congratulations! You have just finished setting up the environment. Feel free to take a well-deserved moment of pride! Then, read next:
+[Run CAKE locally](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally).
+
