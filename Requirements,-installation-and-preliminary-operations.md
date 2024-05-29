@@ -171,6 +171,11 @@ To conclude, move to the `CAKE-demo/sh_files` within your container and run
 ``` 
 to create the auxiliary relational tables we use in this prototypical implementation of our system to store temporary data (yellow pages, seeds, RSA private keys, etc.).
 
+If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command:
+```
+sh reset_db.sh
+```
+
 ## All set!
 Congratulations! You have just finished setting up the environment. Feel free to take a well-deserved moment of pride! Then, read next:
 [Run CAKE locally](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally).
