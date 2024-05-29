@@ -1,5 +1,3 @@
-This repository contains the implementation of the demo paper of the CAKE approach presented in "[CAKE: Sharing Slices of Confidential Data on Blockchain](https://arxiv.org/abs/2405.04152)" at the [CAiSE’24 forum](https://cyprusconferences.org/caise2024/).
-
 This GitHub Wiki contains the following pages:
 * [**Home**](https://github.com/apwbs/CAKE-demo/wiki): This page.
 * [**Requirements, installation and preliminary operations**](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
