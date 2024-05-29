@@ -108,7 +108,7 @@ truffle migrate --network development
 ```
 and wait for the deployment of the contract on-chain.
 
-Copy the contract address you can read among the output lines
+Copy the contract address you can read among the output lines  \
 (e.g., `> contract address: 0x00000000219ab540356cBB839Cbe05303d7705Fa`).
 
 ## Set the environment
