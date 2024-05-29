@@ -29,7 +29,8 @@ HEADER=64
 SDM_PORT=5050
 ```
 
-Run the SDM server with `python3 sdm_server.py`. From the terminal you will be able to read what is the address used by the server. Copy and paste it into the .env file, assigning it to the 'SERVER' constant. For example:
+Run the SDM server with `python3 sdm_server.py` in the src folder. From the terminal you will be able to read what is the address used by the server. 
+Copy and paste it into the .env file, assigning it to the 'SERVER' constant. For example:
 ```
 SERVER = "100.112.179.123"
 ```
@@ -46,6 +47,7 @@ In this example, the policies are saved in the `json_files/policies.json` file. 
 ```
 
 Then, run `sh data_owner_files.sh --input PATH_TO_INPUTFILES_FOLDER --policies PATH_TO_policies.json_FILE` to make a handshake and a ciphering request. 
+For example: `sh data_owner_files.sh --input ../input_files/ --policies ../json_files/policies.json`.
 In the `python3 sdm_server.py` terminal you can see the slices id values, along with the message id, the ipfs hash and the transaction hash. For example:
 ```
 [STARTING] server is starting...
@@ -63,9 +65,10 @@ tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ### Access to data
 If you want to see the encrypted document stored on IPFS run `ipfs cat IPFS_HASH`. For example: `ipfs cat QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`.
 
-To send a request via SSL, open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/architecture`, 
+To send a request via SSL, open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/src`, 
 add `SKM_PORT=5051` in the .env file, finally run `python3 skm_server.py `. 
 In the previous terminal (or in a new one) 
-run `sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER`. 
+run `sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER`.
+For example: `sh client_files.sh --reader_address 0xeF4B867984daFD8cbAb41fac185195c18A6ae6Ea --message_id 5423867024787154083 --slice_id 7037389348020831185 --output_folder ../output_files/`.
 With this command, first a handshake is performed. Then, a key is produced and finally there is the decryption phase.
 If the policy allows it, you will see the file/document in the output folder you specified.
