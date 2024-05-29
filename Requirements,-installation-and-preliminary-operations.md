@@ -17,20 +17,38 @@ sudo sh get-docker.sh
 ```
 
 (alternatively, you can use the APT sources as described on the [Docker website](https://docs.docker.com/engine/install/)). Then, 
-run `sudo chmod 666 /var/run/docker.sock`.
-Download the Docker Image for the Ethereum implementation of CAKE stored 
-at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`.
+run 
+```
+sudo chmod 666 /var/run/docker.sock
+```
 
-Clone this repo on your computer with `git clone https://github.com/apwbs/CAKE-demo.git`. In the following, we will refer to the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `CAKE-demo` inside `$PATH_TO_REPO_FOLDER`.
-After that, start one or more containers from the image previously downloaded. To do this, run `docker images` and copy the 'image id' of the cake_ethereum image created at the previous step (e.g., `af66717e89cd`; we will refer to it as `$IMAGE_ID`). Then, 
-run `docker run -it --name cake_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/CAKE-demo/:/CAKE-demo $IMAGE_ID` 
+Download the Docker Image for the Ethereum implementation of CAKE stored 
+at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command 
+```
+docker pull apwbs/cake:cake_ethereum
+```
+
+Clone this repo on your computer with 
+```
+git clone https://github.com/apwbs/CAKE-demo.git
+```
+In the following, we will refer to the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `CAKE-demo` inside `$PATH_TO_REPO_FOLDER`.
+After that, start one or more containers from the image previously downloaded. To do this, run 
+```
+docker images
+```
+and copy the 'IMAGE ID' of the cake_ethereum image created at the previous step (e.g., `af66717e89cd`; we will refer to it as `$IMAGE_ID`). Then, 
+run 
+```
+docker run -it --name cake_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/CAKE-demo/:/CAKE-demo $IMAGE_ID
+```
 to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
 Move to `CAKE-demo` from within your container instance, as from now on that is the environment from which we operate:
 ```
 cd CAKE-demo
 ```
-
+#### Little tutorial
 To run the same first instance of a previously created container again, run `docker start cake_ethereum_container`, then run 
 `docker attach cake_ethereum_container`. To run _other_ independent instances of the same container, run `docker exec -it cake_ethereum_container bash`. 
 Running other instances (from the second on) of the same container with `docker start` and `docker attach` would not make them independent, with the undesirable effect that every command in one instance would also be applied in the other instances. Using `docker exec`, instead, you can open as many independent containers as you like.
@@ -74,16 +92,23 @@ Email Address []:sapienza@sapienza.it
 ```
 
 ## Deploy the smart contract
-[Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!), run `cd $GANACHE_DIR && chmod a+x $GANACHE_FILE` and then
-`./$GANACHE_FILE`. A new Ganache instance should be running now. Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 100).
+[Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!), run 
+```
+cd $GANACHE_DIR && chmod a+x $GANACHE_FILE
+``` 
+and then
+```
+./$GANACHE_FILE
+```
+A new Ganache instance should be running now. Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 100).
 
-At this stage, the smart contracts can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `CAKE-demo/blockchain` folder, run 
+At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `CAKE-demo/blockchain` folder, run 
 ```
 truffle migrate --network development
 ```
 and wait for the deployment of the contract on-chain.
 
-Copy the contract address you can read among the output lines (e.g., `0x00000000219ab540356cBB839Cbe05303d7705Fa`).
+Copy the contract address you can read among the output lines (e.g., `> contract address: 0x00000000219ab540356cBB839Cbe05303d7705Fa`).
 
 ## Set the environment
 After deploying the contract, create a file named `.env` in the `CAKE-demo/src` folder.
@@ -117,12 +142,12 @@ In the same file, we should associate private keys and addresses with every acto
 ```python
 ADDRESS_MANUFACTURER="<address3>"
 PRIVATEKEY_MANUFACTURER="<key3>"
-ADDRESS_SUPPLIER1="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
+ADDRESS_SUPPLIER1="<address4>"
 PRIVATEKEY_SUPPLIER1="<key4>"
-ADDRESS_SUPPLIER2="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
+ADDRESS_SUPPLIER2="<address5>"
 PRIVATEKEY_SUPPLIER2="<key5>"
-ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
-PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
+ADDRESS_CERTIFIER="<address6>"
+PRIVATEKEY_CERTIFIER="<key6>"
 ```
 For example:
 ```python
