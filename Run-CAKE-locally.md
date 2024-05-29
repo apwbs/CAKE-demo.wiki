@@ -31,17 +31,17 @@ This command reads the actors' keys and SKM's keys and stores the defined attrib
 FINO A QUI!]
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
-the following commands from the `CAKE-demo/sh_files` folder:
+the following commands from the `CAKE-demo/sh_files` folder: \
 1. 
 ```
 sh certification_readers.sh --reader MANUFACTURER
 ```
-Where MANUFACTURER is one of the <ACTOR> you chose. Run this command for all the <ACTOR> (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2.
+Where MANUFACTURER is one of the <ACTOR> you chose. Run this command for all the <ACTOR> (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2. \
 2. 
 ```
 sh certification_skm.sh
 ```
-to certify the SKM.
+to certify the SKM. \
 3. 
 ```
 sh certification.sh --input PATH_TO_roles.json_FILE
