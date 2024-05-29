@@ -65,7 +65,7 @@ tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ### Access to data
 If you want to see the encrypted document stored on IPFS run `ipfs cat IPFS_HASH`. For example: `ipfs cat QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`.
 
-To send a request via SSL, open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/src`, 
+To access the data, open a new terminal with `docker exec -it cake_ethereum_container bash`, move in `cd CAKE-demo/src`, 
 add `SKM_PORT=5051` in the .env file, finally run `python3 skm_server.py `. 
 In the previous terminal (or in a new one) 
 run `sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER`.
