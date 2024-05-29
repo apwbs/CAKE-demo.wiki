@@ -32,9 +32,21 @@ FINO A QUI!]
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder:
-1. `sh certification_readers.sh --reader MANUFACTURER`. Where MANUFACTURER is the name you chose. Run this command for all the Readers. In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2.
-2. `sh certification_skm.sh` to certify the SKM.
-3. `sh certification.sh --input PATH_TO_roles.json_FILE` to store all the necessary metadata on the blockchain. For example `sh certification.sh --input ../json_files/roles.json`.
+1. 
+```
+sh certification_readers.sh --reader MANUFACTURER
+```
+Where MANUFACTURER is one of the <ACTOR> you chose. Run this command for all the <ACTOR> (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2.
+2. 
+```
+sh certification_skm.sh
+```
+to certify the SKM.
+3. 
+```
+sh certification.sh --input PATH_TO_roles.json_FILE
+``` 
+to store all the necessary metadata on the blockchain. For example `sh certification.sh --input ../json_files/roles.json`.
 
 If you want to customize the Readers and put your own names (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
 modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the readers like in the following example:
