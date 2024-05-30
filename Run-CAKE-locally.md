@@ -47,7 +47,9 @@ to certify the SKM. \
 sh certification.sh --input PATH_TO_roles.json_FILE
 ``` 
 to store all the necessary metadata on the blockchain. For example \
-`sh certification.sh --input ../json_files/roles.json`.
+```
+sh certification.sh --input ../json_files/roles.json
+```
 
 If you want to customize the Readers and put your own `<ACTOR>` (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
 modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the Readers like in the following example:
@@ -140,6 +142,10 @@ run
 sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER
 ```
 
-For example: `sh client_files.sh --reader_address 0xeF4B867984daFD8cbAb41fac185195c18A6ae6Ea --message_id 5423867024787154083 --slice_id 7037389348020831185 --output_folder ../output_files/`.
+For example: 
+```
+sh client_files.sh --reader_address 0xeF4B867984daFD8cbAb41fac185195c18A6ae6Ea --message_id 5423867024787154083 --slice_id 7037389348020831185 --output_folder ../output_files/
+```
+
 With this command, first a handshake is performed. Then, a key is produced and finally there is the decryption phase.
 If the policy allows it, you will see the file/document in the output folder you specified.
