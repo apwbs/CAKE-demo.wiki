@@ -144,7 +144,7 @@ sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE
 
 For example: 
 ```
-sh client_files.sh --reader_address 0xeF4B867984daFD8cbAb41fac185195c18A6ae6Ea --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
+sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
 ```
 
 With this command, first a handshake is performed. Then, a key is produced and finally there is the decryption phase.
