@@ -5,38 +5,39 @@
 ## Initialize CAKE application
 Every time you wish to play with CAKE, a terminal with the container instance up and running is necessary.
 If the [previously](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) created container is still up and running on your computer, you can skip the following command.
-Otheriwse, run:
-```
-docker start cake_ethereum_container && docker attach cake_ethereum_container
+Otherwise, run:
+```console
+edo@ubuntu-host:~$ docker start cake_ethereum_container && docker attach cake_ethereum_container
 ```
 
 In any case, we have something new to do: Start IPFS as follows from within the aforementioned container instance:
-```
-ipfs daemon
+```console
+edo@ubuntu-home:~$ ipfs daemon
 ```
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
-NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache folder with a simple terminal page and run:
+NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache folder with a new terminal and run:
+```console
+edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-./$GANACHE_FILE
-```
+where `$GANACHE_FILE` is the AppImage file you installed
 
 If you encounter a permission error, re-run:
-```
-sudo chmod 666 /var/run/docker.sock
+```console
+edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
 Then, open a _new_ terminal and type
-```
-docker exec -it cake_ethereum_container bash
+``````console
+edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ```
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
 Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
-```
-sh certification_readers.sh --reader MANUFACTURER
+``````console
+edo@ubuntu-home:~$ sh certification_readers.sh --reader MANUFACTURER
 ```
 MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```
