@@ -152,8 +152,11 @@ It is absolutely incomprehensible, isn't it? To read the decrypted data, open a 
 ```
 docker exec -it cake_ethereum_container bash
 ```
-Move to `cd CAKE-demo/src`, 
-add `SKM_PORT=5051` in the `.env` file in the `CAKE-demo/src/` folder, and run 
+Move to `cd CAKE-demo/` and create a folder that is going to contain the output files. For this example, run
+```
+mkdir output_files
+```
+Then, ove to `cd CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
 ```
 python3 skm_server.py 
 ```
