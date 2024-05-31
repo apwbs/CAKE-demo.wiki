@@ -12,7 +12,7 @@ edo@ubuntu-home:~$ docker start cake_ethereum_container && docker attach cake_et
 
 In any case, we have something new to do: Start IPFS as follows from within the aforementioned container instance:
 ```terminal
-edo@ubuntu-home:~$ ipfs daemon
+edo@docker-container:~$ ipfs daemon
 ```
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
@@ -94,8 +94,8 @@ In the terminal, you should be able to read the IP address of the server in a li
 [LISTENING] Server is listening on 100.112.179.123
 ```
 Open a new terminal with 
-```
-docker exec -it cake_ethereum_container bash
+```terminal
+edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ``` 
 and move to the `CAKE-demo/src` folder.
 Copy and append the running server’s IP address to the `CAKE-demo/src/.env` file, assigning it to the `SERVER` constant. For example:
@@ -118,8 +118,8 @@ A set of default policies to access the items is saved in the `CAKE-demo/json_fi
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 
 To complete the handshake and a ciphering request, run the following command from within `CAKE-demo/src`:
-```
-sh data_owner_files.sh --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example: 
 ```terminal
@@ -143,20 +143,20 @@ Keep somewhere the IPFS hash to continue with the next step! We will call it `$I
 
 ### Access to data
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
-```
-ipfs cat $IPFS_HASH
+```terminal
+edo@docker-container:~$ ipfs cat $IPFS_HASH
 ```
 For example: `ipfs cat QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`.
 
 It is absolutely incomprehensible, isn't it? To read the decrypted data, open a new terminal with 
-```
-docker exec -it cake_ethereum_container bash
+```terminal
+edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ```
 Move to `cd CAKE-demo/` and create a folder that is going to contain the output files. For this example, run
 ```
 mkdir output_files
 ```
-Then, ove to `cd CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
+Then, move to `cd CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
 ```
 terminal
 edo@docker-container:/CAKE-demo/src#:~$ python3 skm_server.py 
