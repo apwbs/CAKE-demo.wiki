@@ -7,7 +7,7 @@ Every time you wish to play with CAKE, a terminal with the container instance up
 If the [previously](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) created container is still up and running on your computer, you can skip the following command.
 Otherwise, run:
 ```console
-edo@ubuntu-host:~$ docker start cake_ethereum_container && docker attach cake_ethereum_container
+edo@ubuntu-home:~$ docker start cake_ethereum_container && docker attach cake_ethereum_container
 ```
 
 In any case, we have something new to do: Start IPFS as follows from within the aforementioned container instance:
@@ -20,7 +20,7 @@ NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache
 ```console
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-where `$GANACHE_FILE` is the AppImage file you installed
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract).
 
 If you encounter a permission error, re-run:
 ```console
@@ -37,7 +37,7 @@ the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
 Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
 ``````console
-edo@ubuntu-home:~$ sh certification_readers.sh --reader MANUFACTURER
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader MANUFACTURER
 ```
 MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```
