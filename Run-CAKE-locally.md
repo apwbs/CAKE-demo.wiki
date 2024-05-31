@@ -47,8 +47,8 @@ edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reade
  \
 2. 
 Certify the Secure Key Manager (SKM) by storing its public key on chain:
-```
-sh certification_skm.sh
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_skm.sh
 ```
  \
 3. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `CAKE-demo/json_files/roles.json`:
@@ -61,12 +61,12 @@ sh certification_skm.sh
 ```
 
 Assuming your prompt is still located in `CAKE-demo/sh_files`, type the following line from within the container instance:
-```
-sh certification.sh --input ../json_files/roles.json
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification.sh --input ../json_files/roles.json
 ```
 Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal:
-```
-sh certification.sh --input $CUSTOM_FILE
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification.sh --input $CUSTOM_FILE
 ``` 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following:
 ```
@@ -86,8 +86,8 @@ SDM_PORT=5050
 ```
 
 Run the SDM server in the `CAKE-demo/src` folder with 
-```
-python3 sdm_server.py
+```terminal
+edo@docker-container:/CAKE-demo/src#:~$ python3 sdm_server.py
 ``` 
 In the terminal, you should be able to read the IP address of the server in a line like the following one:
 ```
@@ -122,8 +122,8 @@ To complete the handshake and a ciphering request, run the following command fro
 sh data_owner_files.sh --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example: 
-```
-sh data_owner_files.sh --input ../input_files/ --policies ../json_files/policies.json
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --input ../input_files/ --policies ../json_files/policies.json
 ```
 In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slice_s), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
@@ -158,18 +158,19 @@ mkdir output_files
 ```
 Then, ove to `cd CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
 ```
-python3 skm_server.py 
+terminal
+edo@docker-container:/CAKE-demo/src#:~$ python3 skm_server.py 
 ```
 In the previous terminal with a running container (or in a new one started with `docker exec -it cake_ethereum_container bash && cd CAKE-demo/sh_files`) 
 run 
-```
-sh client_files.sh --reader_address $ETHEREUM_READER_ADDRESS --message_id $MESSAGE_ID --slice_id $SLICE_ID --output_folder $PATH_TO_OUTPUT_FOLDER
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address $ETHEREUM_READER_ADDRESS --message_id $MESSAGE_ID --slice_id $SLICE_ID --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
 where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplify the workflow, we spare you the pain of the authentication phase that is necessary to ensure that the request comes from the actor who has the associated private and public key), and `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively.
 
 For example: 
-```
-sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
+```terminal
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
 ```
 A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase completes.
 If the policy allows it, you will see the requested item in clear in the output folder you specified.
