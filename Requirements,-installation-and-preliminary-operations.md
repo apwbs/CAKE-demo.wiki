@@ -70,10 +70,11 @@ Country Name (2 letter code) [AU]:IT
 State or Province Name (full name) [Some-State]:IT
 Locality Name (eg, city) []:Rome
 Organization Name (eg, company) [Internet Widgits Pty Ltd]:Sapienza
-Organizational Unit Name (eg, section) []:Sapienza
-Common Name (e.g. server FQDN or YOUR name) []:Sapienza
-Email Address []:sapienza@sapienza.it
+Organizational Unit Name (eg, section) []:Department of Computer Science
+Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
+Email Address []:di@sapienza.it
 ```
+**Save the organization name** somewhere (here, `Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally/#document-ciphering)!
 
 Then, run the following command to generate the keys for the client
 ```python
@@ -85,10 +86,10 @@ and fill in the required data like before. For example:
 Country Name (2 letter code) [AU]:IT
 State or Province Name (full name) [Some-State]:IT
 Locality Name (eg, city) []:Rome
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:Sapienza
-Organizational Unit Name (eg, section) []:Sapienza
-Common Name (e.g. server FQDN or YOUR name) []:Sapienza
-Email Address []:sapienza@sapienza.it
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Uniroma1
+Organizational Unit Name (eg, section) []:Department of CS
+Common Name (e.g. server FQDN or YOUR name) []:CS-Uniroma1
+Email Address []:cs@uniroma1.it
 ```
 
 ## Deploy the smart contract
