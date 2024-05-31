@@ -34,7 +34,7 @@ docker exec -it cake_ethereum_container bash
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
-Store on chain the public key of the readers. Let us begin, e.g., with the Manufacturer:
+Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
 ```
 sh certification_readers.sh --reader MANUFACTURER
 ```
@@ -63,13 +63,18 @@ Assuming your prompt is still located in `CAKE-demo/sh_files`, type the followin
 ```
 sh certification.sh --input ../json_files/roles.json
 ```
-Should you have defined a custom metadata file (say, $CUSTOM_FILE), give this command to the terminal:
+Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal:
 ```
 sh certification.sh --input $CUSTOM_FILE
 ``` 
+The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following:
+```
+process instance id: 4060347763325004880
+```
+The process instance identifier will be added to the `CAKE-demo/src/.env` file.
 
 ## Document ciphering
-Firstly, open the .env file in the `CAKE-demo/src` folder with 
+Firstly, open the `.env` file in the `CAKE-demo/src` folder with 
 ```
 nano .env
 ```
