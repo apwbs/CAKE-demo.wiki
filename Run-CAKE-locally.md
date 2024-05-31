@@ -16,19 +16,20 @@ ipfs daemon
 ```
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
+NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache folder with a simple terminal page and run:
+```
+./$GANACHE_FILE
+```
+
+If you encounter a permission error, re-run:
+```
+sudo chmod 666 /var/run/docker.sock
+```
+
 Then, open a _new_ terminal and type
 ```
 docker exec -it cake_ethereum_container bash
 ```
-
-
-[DA TOGLIERE. SALTA!
-To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
-```
-sh certification_simple.sh --input PATH_TO_roles.json_FILE
-```
-This command reads the actors' keys and SKM's keys and stores the defined attributes on the blockchain. \
-FINO A QUI!]
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder: \
