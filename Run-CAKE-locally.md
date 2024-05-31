@@ -28,7 +28,7 @@ edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
 Then, open a _new_ terminal and type
-``````console
+```console
 edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ```
 
