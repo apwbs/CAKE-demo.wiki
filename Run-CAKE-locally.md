@@ -88,37 +88,41 @@ Run the SDM server in the `CAKE-demo/src` folder with
 ```
 python3 sdm_server.py
 ``` 
-In the terminal you should be able to read the IP address of the server. 
-Copy and paste it into the .env file in the `CAKE-demo/src`, assigning it to the 'SERVER' constant. For example:
+In the terminal, you should be able to read the IP address of the server in a line like the following one:
 ```
-SERVER = "100.112.179.123"
+[LISTENING] Server is listening on 100.112.179.123
 ```
 Open a new terminal with 
 ```
 docker exec -it cake_ethereum_container bash
 ``` 
-and move in the `CAKE-demo/src` folder. In the .env file assign the value of your Organization Name decided when you create the certificates 
-in a constant called `SERVER_SNI_HOSTNAME.` For example `SERVER_SNI_HOSTNAME='Sapienza'`.
+and move to the `CAKE-demo/src` folder.
+Copy and append the running server’s IP address to the `CAKE-demo/src/.env` file, assigning it to the `SERVER` constant. For example:
+```
+SERVER="100.112.179.123"
+```
+In the `.env` file, assign the value of the _Organization Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example, `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The documents/files to be encrypted must be saved into a folder. In this example the `CAKE-demo/input_files` folder.
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are pre-loaded (`Abstract.txt`, `Graphical_abstract.png`, and
+`Marangone-etal-BPMBCF2022.pdf`).
 
-The policies to access the files are saved in the `CAKE-demo/json_files/policies.json` file. You can write your own policies, but they must be in a .json format. The following is an example of how the policies must be written.
+A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
 ```json
 {
     "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
 }
 ```
+You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 
-Then, run 
+To complete the handshake and a ciphering request, run the following command from within `CAKE-demo/src`:
 ```
-sh data_owner_files.sh --input PATH_TO_INPUTFILES_FOLDER --policies PATH_TO_policies.json_FILE
+sh data_owner_files.sh --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-to make a handshake and a ciphering request. 
 For example: 
 ```
 sh data_owner_files.sh --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the `python3 sdm_server.py` terminal you can see the slices id values, along with the message id, the ipfs hash and the transaction hash. For example:
+In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slice_s), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 100.112.179.123
@@ -132,32 +136,36 @@ message id: 18360168247307130033
 ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
 tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
 ```
+Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
+
 ### Access to data
-If you want to see the encrypted document stored on IPFS run, in a terminal that has an open container,
+If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
 ```
-ipfs cat IPFS_HASH
+ipfs cat $IPFS_HASH
 ```
 For example: `ipfs cat QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`.
 
-To access the data, open a new terminal with 
+It is absolutely incomprehensible, isn't it? To read the decrypted data, open a new terminal with 
 ```
 docker exec -it cake_ethereum_container bash
 ```
-move in `cd CAKE-demo/src`, 
-add `SKM_PORT=5051` in the .env file in the `CAKE-demo/src/ folder`, and run 
+Move to `cd CAKE-demo/src`, 
+add `SKM_PORT=5051` in the `.env` file in the `CAKE-demo/src/` folder, and run 
 ```
 python3 skm_server.py 
 ```
-In the previous terminal with an opened container (or in a new one started with `docker exec -it cake_ethereum_container bash` and then `cd CAKE-demo/sh_files`) 
+In the previous terminal with a running container (or in a new one started with `docker exec -it cake_ethereum_container bash && cd CAKE-demo/sh_files`) 
 run 
 ```
-sh client_files.sh --reader_address ETHEREUM_READER_ADDRESS --message_id MESSAGE_ID --slice_id SLICE_ID --output_folder PATH_TO_OUTPUT_FOLDER
+sh client_files.sh --reader_address $ETHEREUM_READER_ADDRESS --message_id $MESSAGE_ID --slice_id $SLICE_ID --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
+where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplify the workflow, we spare you the pain of the authentication phase that is necessary to ensure that the request comes from the actor who has the associated private and public key), and `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively.
 
 For example: 
 ```
 sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
 ```
+A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase completes.
+If the policy allows it, you will see the requested item in clear in the output folder you specified.
 
-With this command, first a handshake is performed. Then, a key is produced and finally there is the decryption phase.
-If the policy allows it, you will see the file/document in the output folder you specified.
+That’s it. Have fun!
