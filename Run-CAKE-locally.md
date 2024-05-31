@@ -32,28 +32,25 @@ docker exec -it cake_ethereum_container bash
 ```
 
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
-the following commands from the `CAKE-demo/sh_files` folder: \
+the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
+Store on chain the public key of the readers. Let us begin, e.g., with the Manufacturer:
 ```
 sh certification_readers.sh --reader MANUFACTURER
 ```
-Where MANUFACTURER is one of the `<ACTOR>` you chose. Run this command for all the `<ACTOR>` (Readers). In this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2. \
+MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
+```
+sh certification_readers.sh --reader SUPPLIER1 && \
+sh certification_readers.sh --reader SUPPLIER2
+```
+ \
 2. 
+Certify the Secure Key Manager (SKM) by storing its public key on chain:
 ```
 sh certification_skm.sh
 ```
-to certify the SKM. \
-3. 
-```
-sh certification.sh --input PATH_TO_roles.json_FILE
-``` 
-to store all the necessary metadata on the blockchain. For example \
-```
-sh certification.sh --input ../json_files/roles.json
-```
-
-If you want to customize the Readers and put your own `<ACTOR>` (the ones you put in the .env file in the [initialization step](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) completed before), 
-modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attributes you want to give to the Readers like in the following example:
+ \
+3. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `CAKE-demo/json_files/roles.json`:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER",
@@ -61,6 +58,15 @@ modify the `roles.json` file in the `CAKE-demo/json_files` folder. Put the attri
     "SUPPLIER2": ["SUPPLIER", "MECHANICS"]
 }
 ```
+
+Assuming your prompt is still located in `CAKE-demo/sh_files`, type the following line from within the container instance:
+```
+sh certification.sh --input ../json_files/roles.json
+```
+Should you have defined a custom metadata file (say, $CUSTOM_FILE), give this command to the terminal:
+```
+sh certification.sh --input $CUSTOM_FILE
+``` 
 
 ## Document ciphering
 Firstly, open the .env file in the `CAKE-demo/src` folder with 
