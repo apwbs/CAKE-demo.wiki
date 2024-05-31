@@ -74,7 +74,7 @@ Organizational Unit Name (eg, section) []:Department of Computer Science
 Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
 Email Address []:di@sapienza.it
 ```
-**Save the organization name** somewhere (here, `Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally/#document-ciphering)!
+**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally/#document-ciphering)!
 
 Then, run the following command to generate the keys for the client
 ```python
