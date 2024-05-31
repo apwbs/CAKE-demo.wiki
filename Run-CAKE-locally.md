@@ -41,7 +41,8 @@ edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reade
 ```
 MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader SUPPLIER1 && sh certification_readers.sh --reader SUPPLIER2
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader SUPPLIER1 && \
+    sh certification_readers.sh --reader SUPPLIER2
 ```
  \
 2. 
