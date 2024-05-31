@@ -103,13 +103,15 @@ SERVER="100.112.179.123"
 ```
 In the `.env` file, assign the value of the _Organization Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example, `SERVER_SNI_HOSTNAME='Sapienza'`.
 
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are pre-loaded (`Abstract.txt`, `Graphical_abstract.png`, and
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Abstract.txt`, `Graphical_abstract.png`, and
 `Marangone-etal-BPMBCF2022.pdf`).
 
 A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
 ```json
 {
-    "policies": "['(MANUFACTURER or SUPPLIER)'], ['(MANUFACTURER or (SUPPLIER and ELECTRONICS))'], ['(MANUFACTURER or (SUPPLIER and MECHANICS))']"
+    "Abstract.txt": "(MANUFACTURER or SUPPLIER)",
+    "Graphical_abstract.png": "(MANUFACTURER or (SUPPLIER and ELECTRONICS))",
+    "Marangone-etal-BPMBCF2022.pdf": "(MANUFACTURER or (SUPPLIER and MECHANICS))"
 }
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
