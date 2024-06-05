@@ -35,11 +35,11 @@ edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 To initialize CAKE using the `roles.json` file in the `CAKE-demo/json_files` folder, run 
 the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
-Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
+Store on chain the public key of the readers. Let us begin, e.g., with the economic operator:
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader ECONOMICOPERATOR
 ```
-MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
+ECONOMICOPERATOR is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: ECONOMICOPERATOR, CUSTOMS and COURIER):
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader CUSTOMS && \
     sh certification_readers.sh --reader COURIER
