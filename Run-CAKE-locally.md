@@ -119,11 +119,11 @@ You can write your own policies, but they must be in a `.json` format, structure
 
 To complete the handshake and a ciphering request, run the following command from within `CAKE-demo/src`:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address $SENDER_ADDRESS --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --input ../input_files/ --policies ../json_files/policies.json
 ```
 In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slice_s), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
