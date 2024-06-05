@@ -37,12 +37,12 @@ the following commands from the `CAKE-demo/sh_files` folder. \
 1. 
 Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader MANUFACTURER
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader ECONOMICOPERATOR
 ```
 MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader SUPPLIER1 && \
-    sh certification_readers.sh --reader SUPPLIER2
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader CUSTOMS && \
+    sh certification_readers.sh --reader COURIER
 ```
  \
 2. 
@@ -54,9 +54,9 @@ edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_skm.sh
 3. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `CAKE-demo/json_files/roles.json`:
 ```json
 {
-    "MANUFACTURER": "MANUFACTURER",
-    "SUPPLIER1": ["SUPPLIER", "ELECTRONICS"],
-    "SUPPLIER2": ["SUPPLIER", "MECHANICS"]
+    "ECONOMICOPERATOR": "ECONOMICOPERATOR",
+    "CUSTOMS": "CUSTOMS",
+    "COURIER": "COURIER"
 }
 ```
 
@@ -110,9 +110,9 @@ The text documents or binary files to be encrypted must be saved into a folder (
 A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
 ```json
 {
-    "Abstract.txt": "(MANUFACTURER or SUPPLIER)",
-    "Graphical_abstract.png": "(MANUFACTURER or (SUPPLIER and ELECTRONICS))",
-    "Marangone-etal-BPMBCF2022.pdf": "(MANUFACTURER or (SUPPLIER and MECHANICS))"
+    "Import_Declaration.pdf": "(ECONOMICOPERATOR or CUSTOMS)",
+    "Declaration_of_Conformity.pdf": "(CUSTOMS or ECONOMICOPERATOR or COURIER)",
+    "Transport_Document.pdf": "(ECONOMICOPERATOR or CUSTOMS or COURIER)"
 }
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.

@@ -142,28 +142,28 @@ SDM_PRIVATEKEY="0x487d4b6457d2dfdda492b03a5ecf23bacb14f781872a32dc4a1caf22790968
 
 In the same file, we should associate private keys and addresses with every actor that will be involved in this demo, too. 
 ```python
-ADDRESS_MANUFACTURER="<address3>"
-PRIVATEKEY_MANUFACTURER="<key3>"
-ADDRESS_SUPPLIER1="<address4>"
-PRIVATEKEY_SUPPLIER1="<key4>"
-ADDRESS_SUPPLIER2="<address5>"
-PRIVATEKEY_SUPPLIER2="<key5>"
+ADDRESS_ECONOMICOPERATOR="<address3>"
+PRIVATEKEY_ECONOMICOPERATOR="<key3>"
+ADDRESS_CUSTOMS="<address4>"
+PRIVATEKEY_CUSTOMS="<key4>"
+ADDRESS_COURIER="<address5>"
+PRIVATEKEY_COURIER="<key5>"
 ADDRESS_CERTIFIER="<address6>"
 PRIVATEKEY_CERTIFIER="<key6>"
 ```
 For example:
 ```python
-ADDRESS_MANUFACTURER="0xB287c064C30B201373AC8dCCB48fEA9B8434f10e"
-PRIVATEKEY_MANUFACTURER="0xc283927c96852cae3011bcc9d1295aa6848e2653574bd6e829fbc3f7b5034154"
-ADDRESS_SUPPLIER1="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
-PRIVATEKEY_SUPPLIER1="0xa4612f54f9bb4e343bcc6b140363f3a81fd65bd94408e28e60a7d09a457912ee"
-ADDRESS_SUPPLIER2="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
-PRIVATEKEY_SUPPLIER2="0x99ef79401c88d2c10fa1003f91015c5bfdc3d1e6a22eea309af3b8cc48bb321d"
+ADDRESS_ECONOMICOPERATOR="0xB287c064C30B201373AC8dCCB48fEA9B8434f10e"
+PRIVATEKEY_ECONOMICOPERATOR="0xc283927c96852cae3011bcc9d1295aa6848e2653574bd6e829fbc3f7b5034154"
+ADDRESS_CUSTOMS="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
+PRIVATEKEY_CUSTOMS="0xa4612f54f9bb4e343bcc6b140363f3a81fd65bd94408e28e60a7d09a457912ee"
+ADDRESS_COURIER="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
+PRIVATEKEY_COURIER="0x99ef79401c88d2c10fa1003f91015c5bfdc3d1e6a22eea309af3b8cc48bb321d"
 ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
 PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
 ```
 **NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
-The constants associated with the actors are all in the form `PRIVATEKEY_<ACTOR>` and `ADDRESS_<ACTOR>`.
+The constants associated with the actors are all in the form `ADDRESS_<ACTOR>` and `PRIVATEKEY_<ACTOR>`.
 If you wish to customize the system, define the actors you wish, and provide for each role a configuration key/value pair as above. Make sure to remember them for the following step.
 
 To conclude, move to the `CAKE-demo/sh_files` within your container and run
