@@ -152,13 +152,12 @@ It is absolutely incomprehensible, isn't it? To read the decrypted data, open a 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ```
-Move to `cd CAKE-demo/` and create a folder that is going to contain the output files. For this example, run
+Move to `CAKE-demo/` and create a folder that is going to contain the output files. For this example, run
+```terminal
+edo@docker-container:/CAKE-demo/#:~$ mkdir output_files
 ```
-mkdir output_files
-```
-Then, move to `cd CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
-```
-terminal
+Then, move to `CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
+```terminal
 edo@docker-container:/CAKE-demo/src#:~$ python3 skm_server.py 
 ```
 In the previous terminal with a running container (or in a new one started with `docker exec -it cake_ethereum_container bash && cd CAKE-demo/sh_files`) 
@@ -172,7 +171,7 @@ For example:
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
 ```
-A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase completes.
+A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase is completed.
 If the policy allows it, you will see the requested item in clear in the output folder you specified.
 
 That’s it. Have fun!
