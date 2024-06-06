@@ -124,7 +124,7 @@ To complete the handshake and send a ciphering request, run the following comman
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address $SENDER_ADDRESS --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, with this command, we are making the CUSTOMS actor (address `0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies: 
+For example, we make the CUSTOMS actor (address `0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --input ../input_files/ --policies ../json_files/policies.json
 ```
