@@ -7,6 +7,7 @@ All the following steps have been tested with a machine equipped with a Linux (U
 
 ## Start the Docker container
 
+### Install Docker
 It all begins with the installation of Docker. Run
 ```terminal
 edo@ubuntu-home:~$ curl -fsSL https://get.docker.com -o get-docker.sh
@@ -21,6 +22,8 @@ run
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
+
+### Download and run the CAKE container
 
 Download the Docker Image for the Ethereum implementation of CAKE stored 
 at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command 
@@ -48,7 +51,7 @@ Move to `CAKE-demo` from within your container instance, as from now on that is 
 ```terminal
 edo@docker-container: cd CAKE-demo
 ```
-#### Little tutorial
+#### A note about containers
 To run the same first instance of a previously created container again, run `docker start cake_ethereum_container`, then run 
 `docker attach cake_ethereum_container`. To run _other_ independent instances of the same container, run `docker exec -it cake_ethereum_container bash`. 
 Running other instances (from the second on) of the same container with `docker start` and `docker attach` would not make them independent, with the undesirable effect that every command in one instance would also be applied in the other instances. Using `docker exec`, instead, you can open as many independent containers as you like.
