@@ -99,7 +99,7 @@ edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
 ``` 
 and move to the `CAKE-demo/src` folder.
 Copy and append the running server’s IP address to the `CAKE-demo/src/.env` file, assigning it to the `SERVER` constant. For example:
-```
+```python
 SERVER="100.112.179.123"
 ```
 In the `.env` file, assign the value of the _Common Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example, `SERVER_SNI_HOSTNAME='DI-Sapienza'`.
