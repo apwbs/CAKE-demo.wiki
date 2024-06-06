@@ -63,8 +63,8 @@ From within the container (remember: inside the `CAKE-demo` sub-directory) creat
 edo@docker-container:/CAKE-demo#:~$ mkdir Keys && cd Keys
 ```
  and run the following command to generate the keys for the server:
-```python
-openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
+```terminal
+edo@docker-container:/CAKE-demo#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
 
 Fill in the requested data on the terminal. For example:
