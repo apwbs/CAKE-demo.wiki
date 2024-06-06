@@ -132,6 +132,8 @@ Associate the blockchain address of the smart contract deployed in the previous 
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
 After that line, use the text editor again to associate private keys and addresses with two core components of CAKE, namely the SDM and the SKM (please find more information about their functionalities on the [CAKE paper](https://doi.org/10.48550/arXiv.2207.08484)). 
+**Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
+
 You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
 ```python
@@ -147,17 +149,25 @@ SKM_PRIVATEKEY="0xe8b5994cb778e6b97dff05385186aeb1ba3b28f0b02753ddf719db0164e3e2
 SDM_ADDRESS="0x25ED0B569ea5295462Ed63440eaA887aF5073C58"
 SDM_PRIVATEKEY="0x487d4b6457d2dfdda492b03a5ecf23bacb14f781872a32dc4a1caf2279096853"
 ```
+Another key player in this setting is the certifier, who declares the user attributes (read: the roles of the actors). Let's specify their address and private key in the `.env` file as well:
+```python
+ADDRESS_CERTIFIER="<address3>"
+PRIVATEKEY_CERTIFIER="<key3>"
+```
+For example:
+```python
+ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
+PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
+```
 
 In the same file, we should associate private keys and addresses with every actor that will be involved in this demo, too. 
 ```python
-ADDRESS_ECONOMICOPERATOR="<address3>"
-PRIVATEKEY_ECONOMICOPERATOR="<key3>"
-ADDRESS_CUSTOMS="<address4>"
-PRIVATEKEY_CUSTOMS="<key4>"
-ADDRESS_COURIER="<address5>"
-PRIVATEKEY_COURIER="<key5>"
-ADDRESS_CERTIFIER="<address6>"
-PRIVATEKEY_CERTIFIER="<key6>"
+ADDRESS_ECONOMICOPERATOR="<address4>"
+PRIVATEKEY_ECONOMICOPERATOR="<key4>"
+ADDRESS_CUSTOMS="<address5>"
+PRIVATEKEY_CUSTOMS="<key5>"
+ADDRESS_COURIER="<address6>"
+PRIVATEKEY_COURIER="<key6>"
 ```
 For example:
 ```python
@@ -167,8 +177,6 @@ ADDRESS_CUSTOMS="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
 PRIVATEKEY_CUSTOMS="0xa4612f54f9bb4e343bcc6b140363f3a81fd65bd94408e28e60a7d09a457912ee"
 ADDRESS_COURIER="0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac"
 PRIVATEKEY_COURIER="0x99ef79401c88d2c10fa1003f91015c5bfdc3d1e6a22eea309af3b8cc48bb321d"
-ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
-PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
 ```
 **NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 The constants associated with the actors are all in the form `ADDRESS_<ACTOR>` and `PRIVATEKEY_<ACTOR>`.
