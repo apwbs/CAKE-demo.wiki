@@ -128,7 +128,7 @@ For example, we make the CUSTOMS actor (address `0x62e1Bf7e1832EfF1f5336A067B742
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slice_s), along with the message id, the IPFS hash and the transaction hash. For example:
+In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 100.112.179.123
