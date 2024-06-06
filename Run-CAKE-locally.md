@@ -135,9 +135,9 @@ In the terminal where the SDM is running (after the `python3 sdm_server.py` comm
 [NEW CONNECTION] ('100.112.179.123', 52270) connected.
 [ACTIVE CONNECTIONS] 1
 Handshake successful
-slice id: 473329066141510081
-slice id: 7157805579434881865
-slice id: 12120001746065035142
+Import_Declaration slice id: 473329066141510081
+Declaration_of_Conformity slice id: 7157805579434881865
+Transport_Document slice id: 12120001746065035142
 message id: 18360168247307130033
 ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
 tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
