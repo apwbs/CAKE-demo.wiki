@@ -95,16 +95,21 @@ Common Name (e.g. server FQDN or YOUR name) []:CS-Uniroma1
 Email Address []:cs@uniroma1.it
 ```
 
-## Deploy the smart contract
-[Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!), run 
+## Set up the smart contract
+### Download and launch Ganache
+[Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!) and run the following: 
 ```terminal
 edo@ubuntu-home:~$ cd $GANACHE_DIR && chmod a+x $GANACHE_FILE
 ``` 
-and then
+At this stage, we can launch Ganache:
 ```terminal
 edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 ```
-A new Ganache instance should be running now. Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 100).
+A new Ganache instance should be running now. 
+
+### Deploy the smart contract on Ganache
+
+Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 100).
 
 At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `CAKE-demo/blockchain` folder, run 
 ```terminal
