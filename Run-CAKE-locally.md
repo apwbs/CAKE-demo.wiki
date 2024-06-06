@@ -103,7 +103,7 @@ Copy and append the running server’s IP address to the `CAKE-demo/src/.env` fi
 SERVER="100.112.179.123"
 ```
 In the `.env` file, assign the value of the _Common Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example: 
-```
+```python
 SERVER_SNI_HOSTNAME='DI-Sapienza'
 ```
 
