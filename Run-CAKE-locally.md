@@ -77,7 +77,7 @@ The process instance identifier will be added to the `CAKE-demo/src/.env` file.
 ## Document ciphering
 Firstly, open the `.env` file in the `CAKE-demo/src` folder with 
 ```terminal
-nano .env
+edo@docker-container:/CAKE-demo/src#:~$ nano .env
 ```
 and add these two lines:
 ```python
