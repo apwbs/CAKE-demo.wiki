@@ -62,7 +62,7 @@ From within the container (remember: inside the `CAKE-demo` sub-directory) creat
 ```terminal
 edo@docker-container:/CAKE-demo#:~$ mkdir Keys && cd Keys
 ```
- and run the following command to generate the keys for the server:
+ and run the following command to generate the keys for the **server**:
 ```terminal
 edo@docker-container:/CAKE-demo#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
@@ -79,7 +79,7 @@ Email Address []:di@uniroma1.it
 ```
 **Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally/#document-ciphering)!
 
-Then, run the following command to generate the keys for the client
+Then, run the following command to generate the keys for the **client**
 ```python
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
 ```
