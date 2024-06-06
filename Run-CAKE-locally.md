@@ -102,7 +102,10 @@ Copy and append the running server’s IP address to the `CAKE-demo/src/.env` fi
 ```python
 SERVER="100.112.179.123"
 ```
-In the `.env` file, assign the value of the _Common Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example, `SERVER_SNI_HOSTNAME='DI-Sapienza'`.
+In the `.env` file, assign the value of the _Common Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example: 
+```
+SERVER_SNI_HOSTNAME='DI-Sapienza'
+```
 
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Abstract.txt`, `Graphical_abstract.png`, and
 `Marangone-etal-BPMBCF2022.pdf`).
