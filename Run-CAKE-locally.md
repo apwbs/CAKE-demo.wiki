@@ -120,11 +120,11 @@ A set of default policies to access the items is saved in the `CAKE-demo/json_fi
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 
-To complete the handshake and a ciphering request, run the following command from within `CAKE-demo/src`:
+To complete the handshake and send a ciphering request, run the following command from within `CAKE-demo/src`:
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address $SENDER_ADDRESS --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example: 
+For example, with this command, we are making the CUSTOMS actor (address `0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies: 
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --input ../input_files/ --policies ../json_files/policies.json
 ```
