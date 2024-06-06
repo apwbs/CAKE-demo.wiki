@@ -107,8 +107,8 @@ In the `.env` file, assign the value of the _Common Name_ you indicated when you
 SERVER_SNI_HOSTNAME='DI-Sapienza'
 ```
 
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Abstract.txt`, `Graphical_abstract.png`, and
-`Marangone-etal-BPMBCF2022.pdf`).
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Import_Declaration.pdf`, `Declaration_of_Conformity.pdf`, and
+`Transport_Document.pdf`).
 
 A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
 ```json
