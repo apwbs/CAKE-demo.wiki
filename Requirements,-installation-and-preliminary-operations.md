@@ -77,7 +77,7 @@ Organizational Unit Name (eg, section) []:Department of Computer Science
 Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
 Email Address []:di@uniroma1.it
 ```
-**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Run-CAKE-locally/#document-ciphering)!
+**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#set-the-environment)!
 
 Then, run the following command to generate the keys for the **client**:
 ```terminal
@@ -135,6 +135,8 @@ SMART_CONTRACT_CAKE_ETH="<smart_contract_address>"
 # Environment variables
 HEADER=64
 SDM_PORT=5050
+SKM_PORT=5051
+SERVER_SNI_HOSTNAME="<common_name>"
 
 # Fill in the following addresses and keys
 ADDRESS_SKM="<address1>"
@@ -166,6 +168,8 @@ SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 # Environment variables
 HEADER=64
 SDM_PORT=5050
+SKM_PORT=5051
+SERVER_SNI_HOSTNAME="DI-Sapienza"
 
 # Addresses and keys
 ADDRESS_SKM="0xB963A1af104E68c7dB1F89375f5c7649dfAdb79b"
