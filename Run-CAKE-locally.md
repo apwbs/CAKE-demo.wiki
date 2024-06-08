@@ -93,14 +93,13 @@ Copy and append the running server’s IP address to the `CAKE-demo/src/.env` fi
 SERVER="100.112.179.123"
 ```
 
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Import_Declaration.pdf`, `Declaration_of_Conformity.pdf`, and
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where two example items are preloaded (`Import_Declaration.pdf` orand
 `Transport_Document.pdf`).
 
 A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
 ```json
 {
     "Import_Declaration.pdf": "(ECONOMICOPERATOR or CUSTOMS)",
-    "Declaration_of_Conformity.pdf": "(CUSTOMS or ECONOMICOPERATOR or COURIER)",
     "Transport_Document.pdf": "(ECONOMICOPERATOR or CUSTOMS or COURIER)"
 }
 ```
@@ -110,9 +109,9 @@ To complete the handshake and send a ciphering request, run the following comman
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address $SENDER_ADDRESS --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, we make the CUSTOMS actor (address `0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
+For example, we make the ECONOMICOPERATOR actor (address `0xB287c064C30B201373AC8dCCB48fEA9B8434f10e`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --input ../input_files/ --policies ../json_files/policies.json
 ```
 In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
@@ -122,7 +121,6 @@ In the terminal where the SDM is running (after the `python3 sdm_server.py` comm
 [ACTIVE CONNECTIONS] 1
 Handshake successful
 Import_Declaration slice id: 473329066141510081
-Declaration_of_Conformity slice id: 7157805579434881865
 Transport_Document slice id: 12120001746065035142
 message id: 18360168247307130033
 ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
@@ -158,7 +156,7 @@ where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplif
 
 For example: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
 ```
 A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase is completed.
 If the policy allows it, you will see the requested item in clear in the output folder you specified.
