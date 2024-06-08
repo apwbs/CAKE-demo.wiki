@@ -75,16 +75,6 @@ process instance id: 4060347763325004880
 The process instance identifier will be added to the `CAKE-demo/src/.env` file.
 
 ## Document ciphering
-Firstly, open the `.env` file in the `CAKE-demo/src` folder with 
-```terminal
-edo@docker-container:/CAKE-demo/src#:~$ nano .env
-```
-and add these two lines:
-```python
-HEADER=64
-SDM_PORT=5050
-```
-
 Run the SDM server in the `CAKE-demo/src` folder with 
 ```terminal
 edo@docker-container:/CAKE-demo/src#:~$ python3 sdm_server.py
@@ -101,10 +91,6 @@ and move to the `CAKE-demo/src` folder.
 Copy and append the running server’s IP address to the `CAKE-demo/src/.env` file, assigning it to the `SERVER` constant. For example:
 ```python
 SERVER="100.112.179.123"
-```
-In the `.env` file, assign the value of the _Common Name_ you indicated when you created the [SSL certificates of your server](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates) in a constant called `SERVER_SNI_HOSTNAME`. For example: 
-```python
-SERVER_SNI_HOSTNAME='DI-Sapienza'
 ```
 
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where three example items are preloaded (`Import_Declaration.pdf`, `Declaration_of_Conformity.pdf`, and
