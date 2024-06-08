@@ -127,17 +127,9 @@ To do so, move to the `CAKE-demo/src` directory, then create and open a new file
 edo@docker-container:/CAKE-demo/src#:~$ nano .env
 ```
 (the container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
-Associate the blockchain address of the smart contract deployed in the previous step with the `SMART_CONTRACT_CAKE_ETH` key in the file, e.g.:   
+Below you can find a default example of which entries the file must contain:
 ```python
-SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
-```
-After that line, use the text editor again to associate private keys and addresses to the core components of CAKE and its actors (please find more information about their functionalities on the [CAKE paper](https://doi.org/10.48550/arXiv.2207.08484)). 
-**Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
-
-You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
-Below you can find a default `.env` file:
-```python
-SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
+SMART_CONTRACT_CAKE_ETH="<smart_contract_address>"
 
 # Environment variables
 HEADER=64
@@ -159,7 +151,13 @@ PRIVATEKEY_CUSTOMS="<key5>"
 ADDRESS_COURIER="<address6>"
 PRIVATEKEY_COURIER="<key6>"
 ```
-For example:
+First of all, associate the blockchain address of the smart contract deployed in the previous step.
+After that line, use the text editor again to associate private keys and addresses to the core components of CAKE and its actors (please find more information about their functionalities on the [CAKE paper](https://doi.org/10.48550/arXiv.2207.08484)). 
+**Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
+
+You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
+
+After filling in all the values, the file should look like this:
 ```python
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 
