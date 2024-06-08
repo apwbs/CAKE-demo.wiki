@@ -129,13 +129,14 @@ edo@docker-container:/CAKE-demo/src#:~$ nano .env
 (the container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
 Below, you can find a default example of which entries the file must contain:
 ```python
+# Smart Contract Address
 SMART_CONTRACT_CAKE_ETH="<smart_contract_address>"
 
 # Environment variables
 HEADER=64
 SDM_PORT=5050
 
-# Fill out the following addresses and keys
+# Fill in the following addresses and keys
 ADDRESS_SKM="<address1>"
 PRIVATEKEY_SKM="<key1>"
 ADDRESS_SDM="<address2>"
@@ -159,12 +160,14 @@ You can find pre-built addresses and private keys among the default accounts gen
 
 After filling in all the values, the file should look like this:
 ```python
+# Smart Contract Address
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 
 # Environment variables
 HEADER=64
 SDM_PORT=5050
 
+# Addresses and keys
 ADDRESS_SKM="0xB963A1af104E68c7dB1F89375f5c7649dfAdb79b"
 PRIVATEKEY_SKM="0xe8b5994cb778e6b97dff05385186aeb1ba3b28f0b02753ddf719db0164e3e230"
 ADDRESS_SDM="0x25ED0B569ea5295462Ed63440eaA887aF5073C58"
@@ -172,6 +175,7 @@ PRIVATEKEY_SDM="0x487d4b6457d2dfdda492b03a5ecf23bacb14f781872a32dc4a1caf22790968
 ADDRESS_CERTIFIER="0x878E04B38980c46C1F56cb4e8081E353780dAD59"
 PRIVATEKEY_CERTIFIER="0x6c9ad165532b8c1492beee89cb4a91df64e73195370414628ed426c040638487"
 
+# Addresses and private keys of the actors involved in your run below (change the actor names, if need be)
 ADDRESS_ECONOMICOPERATOR="0xB287c064C30B201373AC8dCCB48fEA9B8434f10e"
 PRIVATEKEY_ECONOMICOPERATOR="0xc283927c96852cae3011bcc9d1295aa6848e2653574bd6e829fbc3f7b5034154"
 ADDRESS_CUSTOMS="0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7"
