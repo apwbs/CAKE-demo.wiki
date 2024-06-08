@@ -127,7 +127,7 @@ To do so, move to the `CAKE-demo/src` directory, then create and open a new file
 edo@docker-container:/CAKE-demo/src#:~$ nano .env
 ```
 (the container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
-Below you can find a default example of which entries the file must contain:
+Below, you can find a default example of which entries the file must contain:
 ```python
 SMART_CONTRACT_CAKE_ETH="<smart_contract_address>"
 
