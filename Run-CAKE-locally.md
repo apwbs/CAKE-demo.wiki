@@ -226,7 +226,7 @@ Move to `CAKE-demo/` and create a folder that is going to contain the output fil
 ```terminal
 edo@docker-container:/CAKE-demo/#:~$ mkdir output_files
 ```
-Then, move to `CAKE-demo/src`, add `SKM_PORT=5051` in the `.env` file and run 
+Then, move to `CAKE-demo/src` and run the following command:
 ```terminal
 edo@docker-container:/CAKE-demo/src#:~$ python3 skm_server.py 
 ```
@@ -235,13 +235,13 @@ run
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address $ETHEREUM_READER_ADDRESS --message_id $MESSAGE_ID --slice_id $SLICE_ID --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplify the workflow, we spare you the pain of the authentication phase that is necessary to ensure that the request comes from the actor who has the associated private and public key), and `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively.
+where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (for example, the COURIER), `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, and `$PATH_TO_OUTPUT_FOLDER` is the location where the decrypted files will be stored. To simplify the workflow, we spare you the pain of the authentication phase that is necessary to ensure that the request comes from the actor who has the associated private and public key.
 
 For example: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0x62e1Bf7e1832EfF1f5336A067B742F70bd6d47B7 --message_id 18360168247307130033 --slice_id 473329066141510081 --output_folder ../output_files/
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh client_files.sh --reader_address 0x579166005b7Ea2DB37e90CA0C91bB1C967c6b5Ac --message_id 18360168247307130033 --slice_id 12120001746065035142 --output_folder ../output_files/
 ```
+The `$MESSAGE_ID` and `$SLICE_ID` here correspond to a document that the COURIER can actually read (`Transport_Document.pdf`). You will find it downloaded in the `/CAKE-demo/output_files/` directory. Try inserting a `$MESSAGE_ID` and `$SLICE_ID` associated with a document that the COURIER cannot read (e.g., `Import_Declaration.pdf`, in this example corresponding to the same `$MESSAGE_ID` and `$SLICE_ID` set to `473329066141510081`)!
 A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase is completed.
-If the policy allows it, you will see the requested item in clear in the output folder you specified.
 
 That’s it. Have fun!
